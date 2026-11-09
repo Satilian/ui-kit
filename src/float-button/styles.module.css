@@ -1,0 +1,15 @@
+.root {
+  position: fixed;
+  bottom: var(--spacing-6);
+  z-index: 1000;
+  border-radius: 50%;
+  width: 3rem;
+  height: 3rem;
+  box-shadow: var(--shadow-lg);
+}
+.root[data-placement='bottom-right'] {
+  right: var(--spacing-6);
+}
+.root[data-placement='bottom-left'] {
+  left: var(--spacing-6);
+}

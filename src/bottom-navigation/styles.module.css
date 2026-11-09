@@ -1,0 +1,17 @@
+.root {
+  border-top: 1px solid var(--color-gray-200);
+  background: var(--color-white);
+}
+.root ul {
+  justify-content: space-around;
+  flex-wrap: nowrap;
+}
+.root li {
+  flex: 1;
+}
+.root li > * {
+  width: 100%;
+  justify-content: center;
+  flex-direction: column;
+  font-size: var(--font-size-sm);
+}

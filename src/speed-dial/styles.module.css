@@ -1,0 +1,30 @@
+.root {
+  position: fixed;
+  bottom: var(--spacing-6);
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-end;
+  gap: var(--spacing-3);
+}
+.root[data-placement='bottom-right'] {
+  right: var(--spacing-6);
+}
+.root[data-placement='bottom-left'] {
+  left: var(--spacing-6);
+  align-items: flex-start;
+}
+.root .trigger {
+  position: static;
+}
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: inherit;
+  gap: var(--spacing-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.actions[hidden] {
+  display: none;
+}

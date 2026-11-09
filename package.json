@@ -291,6 +291,50 @@
     "./notification": {
       "types": "./dist/notification/index.d.ts",
       "default": "./dist/notification/index.js"
+    },
+    "./pagination": {
+      "types": "./dist/pagination/index.d.ts",
+      "default": "./dist/pagination/index.js"
+    },
+    "./steps": {
+      "types": "./dist/steps/index.d.ts",
+      "default": "./dist/steps/index.js"
+    },
+    "./nav": {
+      "types": "./dist/nav/index.d.ts",
+      "default": "./dist/nav/index.js"
+    },
+    "./navbar": {
+      "types": "./dist/navbar/index.d.ts",
+      "default": "./dist/navbar/index.js"
+    },
+    "./app-bar": {
+      "types": "./dist/app-bar/index.d.ts",
+      "default": "./dist/app-bar/index.js"
+    },
+    "./bottom-navigation": {
+      "types": "./dist/bottom-navigation/index.d.ts",
+      "default": "./dist/bottom-navigation/index.js"
+    },
+    "./anchor": {
+      "types": "./dist/anchor/index.d.ts",
+      "default": "./dist/anchor/index.js"
+    },
+    "./affix": {
+      "types": "./dist/affix/index.d.ts",
+      "default": "./dist/affix/index.js"
+    },
+    "./float-button": {
+      "types": "./dist/float-button/index.d.ts",
+      "default": "./dist/float-button/index.js"
+    },
+    "./use-media-query": {
+      "types": "./dist/hooks/use-media-query.d.ts",
+      "default": "./dist/hooks/use-media-query.js"
+    },
+    "./speed-dial": {
+      "types": "./dist/speed-dial/index.d.ts",
+      "default": "./dist/speed-dial/index.js"
     }
   },
   "types": "./dist/index.d.ts",

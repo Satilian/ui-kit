@@ -1,3 +1,4 @@
+import { Pagination } from '../pagination';
 import { compareAsc } from 'date-fns';
 import { cx } from 'class-variance-authority';
 import { useMemo, useState } from 'react';
@@ -134,22 +135,6 @@ function getColumnValue<TData>(
   if (column.accessorFn) return column.accessorFn(row);
   if (column.accessorKey) return row[column.accessorKey];
   return undefined;
-}
-
-function getVisiblePages(totalPages: number, currentPage: number): number[] {
-  const spread = 2;
-  const start = Math.max(1, currentPage - spread);
-  const end = Math.min(totalPages, currentPage + spread);
-
-  const pages: number[] = [];
-  for (let page = start; page <= end; page += 1) {
-    pages.push(page);
-  }
-
-  if (!pages.includes(1)) pages.unshift(1);
-  if (!pages.includes(totalPages)) pages.push(totalPages);
-
-  return Array.from(new Set(pages));
 }
 
 function widthToNumber(width?: number | string): number | null {
@@ -312,10 +297,6 @@ export function Table<TData>({
       : rows.slice(pageStart, pageEnd)
     : rows;
 
-  const visiblePages = useMemo(
-    () => getVisiblePages(totalPages, currentPage),
-    [currentPage, totalPages],
-  );
   const pageSizeOptions = paginationConfig?.pageSizeOptions?.length
     ? paginationConfig.pageSizeOptions
     : [10, 20, 50, 100];
@@ -601,44 +582,12 @@ export function Table<TData>({
               </label>
             ) : null}
 
-            <button
-              type="button"
-              className={s.pageButton}
-              onClick={() => setPage(currentPage - 1)}
-              disabled={currentPage <= 1}
-            >
-              Prev
-            </button>
-
-            {visiblePages.map((page, index) => {
-              const previous = visiblePages[index - 1];
-              const showGap = previous && page - previous > 1;
-
-              return (
-                <span key={page} className={s.pageItem}>
-                  {showGap ? <span className={s.pageGap}>...</span> : null}
-                  <button
-                    type="button"
-                    className={cx(
-                      s.pageButton,
-                      page === currentPage && s.pageButtonActive,
-                    )}
-                    onClick={() => setPage(page)}
-                  >
-                    {page}
-                  </button>
-                </span>
-              );
-            })}
-
-            <button
-              type="button"
-              className={s.pageButton}
-              onClick={() => setPage(currentPage + 1)}
-              disabled={currentPage >= totalPages}
-            >
-              Next
-            </button>
+            <Pagination
+              total={totalRows}
+              value={currentPage}
+              pageSize={pageSize}
+              onValueChange={setPage}
+            />
           </div>
         </div>
       ) : null}
