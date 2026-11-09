@@ -1,0 +1,9 @@
+.root {
+  margin-block: 0 1em;
+  color: inherit;
+  line-height: 1.5;
+  font-family: inherit;
+}
+.root[data-muted] {
+  color: var(--color-gray-500);
+}

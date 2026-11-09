@@ -47,6 +47,26 @@
     "./space": {
       "types": "./dist/space/index.d.ts",
       "default": "./dist/space/index.js"
+    },
+    "./typography": {
+      "types": "./dist/typography/index.d.ts",
+      "default": "./dist/typography/index.js"
+    },
+    "./icon-button": {
+      "types": "./dist/icon-button/index.d.ts",
+      "default": "./dist/icon-button/index.js"
+    },
+    "./close-button": {
+      "types": "./dist/close-button/index.d.ts",
+      "default": "./dist/close-button/index.js"
+    },
+    "./avatar": {
+      "types": "./dist/avatar/index.d.ts",
+      "default": "./dist/avatar/index.js"
+    },
+    "./layout": {
+      "types": "./dist/layout/index.d.ts",
+      "default": "./dist/layout/index.js"
     }
   },
   "types": "./dist/index.d.ts",

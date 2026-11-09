@@ -23,3 +23,17 @@ export const Default: StoryObj<typeof meta> = {
     );
   },
 };
+
+export const Responsive: StoryObj<typeof meta> = {
+  render: () => (
+    <Grid
+      columns={{ base: 1, sm: 2, md: 3, lg: 4, xl: 6 }}
+      gap={{ base: 4, md: 16 }}
+      aria-label="Responsive grid"
+    >
+      {Array.from({ length: 6 }, (_, index) => (
+        <Div key={index}>Item {index + 1}</Div>
+      ))}
+    </Grid>
+  ),
+};

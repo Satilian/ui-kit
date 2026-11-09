@@ -1,9 +1,10 @@
+import type { CSSProperties } from 'react';
 import { cx } from 'class-variance-authority';
 import { Box, type BoxProps } from './box';
 import s from './box.module.css';
 
-type GridColumns = 1 | 2 | 3 | 4 | 6 | 12;
-type GridGap = 0 | 4 | 8 | 12 | 16 | 20 | 24 | 32;
+export type GridColumns = 1 | 2 | 3 | 4 | 6 | 12;
+export type GridGap = 0 | 4 | 8 | 12 | 16 | 20 | 24 | 32;
 type GridAlign = 'start' | 'center' | 'end' | 'stretch';
 type GridJustifyItems = 'start' | 'center' | 'end' | 'stretch';
 type GridFlow = 'row' | 'column' | 'rowDense' | 'columnDense';
@@ -49,9 +50,27 @@ const flowClass: Record<GridFlow, string> = {
   columnDense: s.gridFlowColumnDense,
 };
 
+export type GridBreakpoint = 'base' | 'sm' | 'md' | 'lg' | 'xl';
+export type GridResponsive<T> = Partial<Record<GridBreakpoint, T>>;
+type GridStyle = CSSProperties &
+  Partial<Record<`--grid-${string}`, string | number>>;
+function responsiveStyle<T extends number>(
+  value: T | GridResponsive<T> | undefined,
+  name: string,
+  unit: string,
+): GridStyle {
+  if (value === undefined) return {};
+  const values = typeof value === 'number' ? { base: value } : value;
+  return Object.fromEntries(
+    Object.entries(values).map(([key, amount]) => [
+      `--grid-${name}-${key}`,
+      String(amount) + unit,
+    ]),
+  );
+}
 export type GridProps = Omit<BoxProps<'div'>, 'as'> & {
-  columns?: GridColumns;
-  gap?: GridGap;
+  columns?: GridColumns | GridResponsive<GridColumns>;
+  gap?: GridGap | GridResponsive<GridGap>;
   align?: GridAlign;
   justifyItems?: GridJustifyItems;
   autoFlow?: GridFlow;
@@ -67,6 +86,7 @@ export function Grid({
   align,
   justifyItems,
   autoFlow,
+  style,
   ...props
 }: GridProps) {
   return (
@@ -74,13 +94,18 @@ export function Grid({
       as="div"
       className={cx(
         s.grid,
-        columns && columnsClass[columns],
-        gap !== undefined && gapClass[gap],
+        typeof columns === 'number' && columnsClass[columns],
+        typeof gap === 'number' && gapClass[gap],
         align && alignClass[align],
         justifyItems && justifyItemsClass[justifyItems],
         autoFlow && flowClass[autoFlow],
         className,
       )}
+      style={{
+        ...responsiveStyle(columns, 'columns', ''),
+        ...responsiveStyle(gap, 'gap', 'px'),
+        ...style,
+      }}
       {...props}
     />
   );

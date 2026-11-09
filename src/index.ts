@@ -91,3 +91,17 @@ export { Link, type LinkProps } from './link';
 export { ButtonGroup, type ButtonGroupProps } from './button-group';
 export { Stack, type StackProps } from './stack';
 export { Space, type SpaceProps } from './space';
+
+export { Typography, type TypographyProps } from './typography';
+export { IconButton, type IconButtonProps } from './icon-button';
+export { CloseButton, type CloseButtonProps } from './close-button';
+
+export * from './avatar';
+export * from './layout';
+export type {
+  GridProps,
+  GridColumns,
+  GridGap,
+  GridBreakpoint,
+  GridResponsive,
+} from './box/grid';
