@@ -83,3 +83,11 @@ export type { CheckboxProps } from './checkbox/checkbox';
 export type { FormFieldProps } from './form-field/form-field';
 export type { IconProps } from './icon/icon';
 export type { WysiwygProps } from './wysiwyg/wysiwyg';
+
+export { Container, type ContainerProps } from './container';
+export { Paper, type PaperProps } from './paper';
+export { Divider, type DividerProps } from './divider';
+export { Link, type LinkProps } from './link';
+export { ButtonGroup, type ButtonGroupProps } from './button-group';
+export { Stack, type StackProps } from './stack';
+export { Space, type SpaceProps } from './space';

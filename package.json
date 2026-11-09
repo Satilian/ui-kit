@@ -19,7 +19,35 @@
       "types": "./dist/server.d.ts",
       "default": "./dist/server.js"
     },
-    "./styles.css": "./dist/theme.css"
+    "./styles.css": "./dist/theme.css",
+    "./container": {
+      "types": "./dist/container/index.d.ts",
+      "default": "./dist/container/index.js"
+    },
+    "./paper": {
+      "types": "./dist/paper/index.d.ts",
+      "default": "./dist/paper/index.js"
+    },
+    "./divider": {
+      "types": "./dist/divider/index.d.ts",
+      "default": "./dist/divider/index.js"
+    },
+    "./link": {
+      "types": "./dist/link/index.d.ts",
+      "default": "./dist/link/index.js"
+    },
+    "./button-group": {
+      "types": "./dist/button-group/index.d.ts",
+      "default": "./dist/button-group/index.js"
+    },
+    "./stack": {
+      "types": "./dist/stack/index.d.ts",
+      "default": "./dist/stack/index.js"
+    },
+    "./space": {
+      "types": "./dist/space/index.d.ts",
+      "default": "./dist/space/index.js"
+    }
   },
   "types": "./dist/index.d.ts",
   "files": [
