@@ -12,3 +12,12 @@ export const Default: StoryObj<typeof meta> = {
     return <Textarea aria-label="Description" placeholder="Description" />;
   },
 };
+
+export const Autosize: StoryObj<typeof meta> = {
+  args: {
+    autoSize: true,
+    minRows: 2,
+    maxRows: 6,
+    'aria-label': 'Autosize notes',
+  },
+};

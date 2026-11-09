@@ -1,0 +1,9 @@
+.root {
+  width: 100%;
+  accent-color: var(--color-orange-600);
+  cursor: pointer;
+}
+.root:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
