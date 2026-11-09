@@ -1,0 +1,68 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+}
+.dropzone {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  padding: var(--spacing-4);
+  border: 2px dashed var(--color-gray-300);
+  border-radius: var(--border-radius);
+}
+.dropzone[aria-disabled] {
+  opacity: 0.5;
+}
+.dragging {
+  border-color: var(--color-blue-600);
+  background: var(--color-blue-50);
+}
+.input {
+  font: inherit;
+  max-width: 100%;
+}
+.input::file-selector-button {
+  font: inherit;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-gray-300);
+  border-radius: var(--border-radius);
+  background: var(--color-white);
+  color: var(--color-gray-900);
+  cursor: pointer;
+}
+.files {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-3);
+  padding: var(--spacing-3);
+  border-bottom: 1px solid var(--color-gray-200);
+}
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-2);
+}
+.status {
+  color: var(--color-gray-500);
+  font-size: var(--font-size-sm);
+}
+.errors {
+  margin: 0;
+  color: var(--color-red-600);
+}

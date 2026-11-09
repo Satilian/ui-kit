@@ -1,0 +1,10 @@
+.root {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-2);
+}
+.root > input:not([type='hidden']) {
+  flex: 1;
+  min-width: 8rem;
+}

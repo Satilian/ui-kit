@@ -335,6 +335,34 @@
     "./speed-dial": {
       "types": "./dist/speed-dial/index.d.ts",
       "default": "./dist/speed-dial/index.js"
+    },
+    "./autocomplete": {
+      "types": "./dist/autocomplete/index.d.ts",
+      "default": "./dist/autocomplete/index.js"
+    },
+    "./mentions": {
+      "types": "./dist/mentions/index.d.ts",
+      "default": "./dist/mentions/index.js"
+    },
+    "./tree": {
+      "types": "./dist/tree/index.d.ts",
+      "default": "./dist/tree/index.js"
+    },
+    "./cascader": {
+      "types": "./dist/cascader/index.d.ts",
+      "default": "./dist/cascader/index.js"
+    },
+    "./transfer": {
+      "types": "./dist/transfer/index.d.ts",
+      "default": "./dist/transfer/index.js"
+    },
+    "./color-picker": {
+      "types": "./dist/color-picker/index.d.ts",
+      "default": "./dist/color-picker/index.js"
+    },
+    "./upload": {
+      "types": "./dist/upload/index.d.ts",
+      "default": "./dist/upload/index.js"
     }
   },
   "types": "./dist/index.d.ts",
