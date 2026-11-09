@@ -22,10 +22,16 @@ export type Positioning = {
   gutter?: number;
   offset?: number | { mainAxis?: number; crossAxis?: number };
   sameWidth?: boolean;
+  anchorPoint?: { x: number; y: number };
 };
 
 export type PopoverProps = {
   trigger: ReactElement;
+  triggerMode?: 'click' | 'contextmenu';
+  role?: 'dialog' | 'menu';
+  'aria-label'?: string;
+  'aria-labelledby'?: string;
+  initialFocus?: 'content' | 'first';
   contentClassName?: string;
   triggerClassName?: string;
   positionerClassName?: string;

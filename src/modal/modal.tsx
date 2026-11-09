@@ -1,3 +1,5 @@
+import { Backdrop } from '../backdrop';
+import { OverlayScope, useOverlayLayer } from '../hooks/use-overlay-layer';
 import { cx } from 'class-variance-authority';
 import { useEffect, useRef, type ComponentProps } from 'react';
 import { useLockBodyScroll } from '../hooks';
@@ -34,6 +36,14 @@ export function Modal({
   const contentRef = useRef<HTMLDivElement>(null);
   const classes = modalClasses({ position, density, size });
   useLockBodyScroll(open);
+  const layer = useOverlayLayer({
+    open,
+    modal: true,
+    refs: [contentRef],
+    onDismiss: (reason) => {
+      if (reason === 'escape' || closeOnInteractOutside) onClose?.();
+    },
+  });
   useEffect(() => {
     if (!open) return;
     const previous = document.activeElement;
@@ -47,17 +57,14 @@ export function Modal({
   if (!open) return null;
   const content = (
     <>
-      <div
+      <Backdrop
         className={cx(classes.backdrop, classBackdrop)}
         aria-hidden="true"
-        onClick={() => closeOnInteractOutside && onClose?.()}
+        style={{ zIndex: layer.zIndex - 1 }}
       />
       <div
         className={cx(classes.root, classPositioner)}
-        onClick={(event) => {
-          if (event.target === event.currentTarget && closeOnInteractOutside)
-            onClose?.();
-        }}
+        style={{ zIndex: layer.zIndex }}
       >
         <div
           {...props}
@@ -74,11 +81,12 @@ export function Modal({
           onKeyDown={(event) => {
             props.onKeyDown?.(event);
             if (event.defaultPrevented) return;
-            if (event.key === 'Escape') {
-              event.stopPropagation();
-              onClose?.();
-            }
-            if (event.key !== 'Tab') return;
+
+            if (
+              event.key !== 'Tab' ||
+              !event.currentTarget.contains(event.target as Node)
+            )
+              return;
             const elements = Array.from(
               event.currentTarget.querySelectorAll<HTMLElement>(
                 'button:not(:disabled), a[href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])',
@@ -106,7 +114,9 @@ export function Modal({
             }
           }}
         >
-          {children}
+          <OverlayScope.Provider value={layer}>
+            {children}
+          </OverlayScope.Provider>
         </div>
       </div>
     </>

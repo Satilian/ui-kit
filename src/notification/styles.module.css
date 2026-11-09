@@ -1,0 +1,7 @@
+.root {
+  width: min(28rem, calc(100vw - 32px));
+}
+.icon {
+  display: inline-block;
+  margin-inline-end: var(--spacing-2);
+}

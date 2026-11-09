@@ -328,3 +328,11 @@
     transform: translateX(100%);
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .wrapper,
+  .backdrop {
+    animation: none;
+    transition: none;
+  }
+}

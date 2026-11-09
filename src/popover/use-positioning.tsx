@@ -13,6 +13,9 @@ export const usePositioning = (positioning: Positioning) => {
   const offsetMain =
     typeof offset === 'number' ? offset : (offset.mainAxis ?? 0);
   const offsetCross = typeof offset === 'number' ? 0 : (offset.crossAxis ?? 0);
+  const anchorX = positioning.anchorPoint?.x;
+  const anchorY = positioning.anchorPoint?.y;
+  const observerRef = useRef<ResizeObserver | null>(null);
   const sameWidth = positioning.sameWidth ?? false;
 
   // useCallback для пересчёта позиции поповера относительно триггера
@@ -22,7 +25,11 @@ export const usePositioning = (positioning: Positioning) => {
 
     if (!triggerEl || !positionerEl) return;
 
-    const triggerRect = triggerEl.getBoundingClientRect();
+    const triggerRect =
+      anchorX === undefined || anchorY === undefined
+        ? triggerEl.getBoundingClientRect()
+        : new DOMRect(anchorX, anchorY, 0, 0);
+    if (sameWidth) positionerEl.style.width = triggerRect.width + 'px';
     const positionerRect = positionerEl.getBoundingClientRect();
     const { top, left } = computePosition(
       triggerRect,
@@ -37,12 +44,28 @@ export const usePositioning = (positioning: Positioning) => {
     positionerEl.style.top = `${top}px`;
     positionerEl.style.left = `${left}px`;
     if (sameWidth) positionerEl.style.width = `${triggerRect.width}px`;
-  }, [placement, gutter, offsetMain, offsetCross, strategy, sameWidth]);
+  }, [
+    placement,
+    gutter,
+    offsetMain,
+    offsetCross,
+    strategy,
+    sameWidth,
+    anchorX,
+    anchorY,
+  ]);
 
   // useCallback для первичного позиционирования при открытии и изменении содержимого
   const setPositionerRef = useCallback(
     (el: HTMLDivElement | null) => {
+      observerRef.current?.disconnect();
       positionerRef.current = el;
+      if (el && typeof ResizeObserver !== 'undefined') {
+        const observer = new ResizeObserver(updatePosition);
+        observer.observe(el);
+        if (triggerRef.current) observer.observe(triggerRef.current);
+        observerRef.current = observer;
+      }
       updatePosition();
     },
     [updatePosition],

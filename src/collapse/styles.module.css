@@ -1,0 +1,6 @@
+.root {
+  overflow: hidden;
+}
+.root[hidden] {
+  display: none;
+}

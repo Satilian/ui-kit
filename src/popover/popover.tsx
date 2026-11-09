@@ -1,3 +1,4 @@
+import { OverlayScope, useOverlayLayer } from '../hooks/use-overlay-layer';
 import React, {
   cloneElement,
   Fragment,
@@ -14,6 +15,9 @@ import { mergeRefs } from './utils';
 export const Popover = (props: PopoverProps) => {
   const {
     trigger,
+    triggerMode = 'click',
+    role = 'dialog',
+    initialFocus = 'content',
     tabIndex,
     portal = true,
     children,
@@ -29,9 +33,14 @@ export const Popover = (props: PopoverProps) => {
   const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen);
   const isControlled = controlledOpen !== undefined;
   const isOpen = isControlled ? controlledOpen : uncontrolledOpen;
+  const [contextPoint, setContextPoint] = useState<{ x: number; y: number }>();
   const contentRef = useRef<HTMLDivElement>(null);
   const { updatePosition, setPositionerRef, triggerRef, positionerRef } =
-    usePositioning(positioning);
+    usePositioning({
+      ...positioning,
+      anchorPoint:
+        triggerMode === 'contextmenu' ? contextPoint : positioning.anchorPoint,
+    });
 
   // useCallback для управления состоянием открытия поповера (контролируемый и неконтролируемый режимы)
   const handleOpen = useCallback(
@@ -51,29 +60,11 @@ export const Popover = (props: PopoverProps) => {
     [handleOpen, isOpen],
   );
 
-  useEffect(() => {
-    if (!isOpen) return;
-    const keydown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        event.stopPropagation();
-        handleClose();
-      }
-    };
-    const outside = (event: PointerEvent) => {
-      if (
-        event.target instanceof Node &&
-        !triggerRef.current?.contains(event.target) &&
-        !positionerRef.current?.contains(event.target)
-      )
-        handleClose();
-    };
-    document.addEventListener('keydown', keydown);
-    document.addEventListener('pointerdown', outside);
-    return () => {
-      document.removeEventListener('keydown', keydown);
-      document.removeEventListener('pointerdown', outside);
-    };
-  }, [isOpen, handleClose, triggerRef, positionerRef]);
+  const layer = useOverlayLayer({
+    open: isOpen,
+    refs: [triggerRef, positionerRef],
+    onDismiss: handleClose,
+  });
 
   // useEffect для обновления позиции при изменении размера окна
   useEffect(() => {
@@ -105,14 +96,23 @@ export const Popover = (props: PopoverProps) => {
   // useEffect для управления фокусом
   useEffect(() => {
     if (!isOpen) return;
-    const timer = setTimeout(() => contentRef.current?.focus(), 0); // Фокусируемся на поповере при открытии
+    const timer = setTimeout(() => {
+      const content = contentRef.current;
+      const first =
+        initialFocus === 'first'
+          ? content?.querySelector<HTMLElement>(
+              '[role="menuitem"]:not(:disabled),button:not(:disabled),a[href],input:not(:disabled)',
+            )
+          : null;
+      (first ?? content)?.focus();
+    }, 0); // Фокусируемся на поповере при открытии
     const trigger = triggerRef.current;
 
     return () => {
       clearTimeout(timer);
       trigger?.focus(); // Возвращаем фокус на триггер при закрытии
     };
-  }, [isOpen, triggerRef]);
+  }, [isOpen, triggerRef, initialFocus]);
 
   const renderedTrigger = (() => {
     if (React.isValidElement(trigger)) {
@@ -128,9 +128,36 @@ export const Popover = (props: PopoverProps) => {
           const handler = child.props.onClick as
             React.MouseEventHandler<HTMLElement> | undefined;
           handler?.(event);
-          if (!event.defaultPrevented) toggelOpen();
+          if (!event.defaultPrevented && triggerMode === 'click') toggelOpen();
         },
-        'aria-haspopup': 'dialog',
+        onContextMenu: (event: React.MouseEvent<HTMLElement>) => {
+          const handler = child.props.onContextMenu as
+            React.MouseEventHandler<HTMLElement> | undefined;
+          handler?.(event);
+          if (event.defaultPrevented || triggerMode !== 'contextmenu') return;
+          event.preventDefault();
+          setContextPoint({ x: event.clientX, y: event.clientY });
+          handleOpen(true);
+        },
+        onKeyDown: (event: React.KeyboardEvent<HTMLElement>) => {
+          const handler = child.props.onKeyDown as
+            React.KeyboardEventHandler<HTMLElement> | undefined;
+          handler?.(event);
+          if (
+            event.defaultPrevented ||
+            triggerMode !== 'contextmenu' ||
+            !(
+              event.key === 'ContextMenu' ||
+              (event.shiftKey && event.key === 'F10')
+            )
+          )
+            return;
+          event.preventDefault();
+          const rect = event.currentTarget.getBoundingClientRect();
+          setContextPoint({ x: rect.left, y: rect.bottom });
+          handleOpen(true);
+        },
+        'aria-haspopup': role,
         'aria-expanded': isOpen,
       });
     }
@@ -142,7 +169,7 @@ export const Popover = (props: PopoverProps) => {
         tabIndex={tabIndex}
         className={triggerClassName}
         onClick={toggelOpen}
-        aria-haspopup="dialog"
+        aria-haspopup={role}
         aria-expanded={isOpen}
       >
         {trigger}
@@ -163,9 +190,11 @@ export const Popover = (props: PopoverProps) => {
             className={positionerClassName}
             data-scope="popover"
             data-part="positioner"
-            role="dialog"
-            aria-modal={false}
-            style={{ width: 'max-content' }}
+            role={role}
+            aria-label={props['aria-label']}
+            aria-labelledby={props['aria-labelledby']}
+            aria-modal={role === 'dialog' ? false : undefined}
+            style={{ width: 'max-content', zIndex: layer.zIndex }}
           >
             <div
               data-scope="popover"
@@ -174,7 +203,9 @@ export const Popover = (props: PopoverProps) => {
               tabIndex={-1}
               ref={mergeRefs(props.contentRef, contentRef)}
             >
-              {children}
+              <OverlayScope.Provider value={layer}>
+                {children}
+              </OverlayScope.Provider>
             </div>
           </div>
         </Wrapper>
