@@ -1,0 +1,28 @@
+.textarea {
+  width: 100%;
+  min-height: 5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--border-radius);
+  border: 1px solid var(--color-gray-300);
+  font: inherit;
+  color: inherit;
+  background-color: var(--color-white);
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.textarea::placeholder {
+  color: var(--color-gray-400);
+}
+
+.textarea:focus-visible {
+  outline: none;
+  border-color: var(--color-gray-500);
+  box-shadow: 0 0 0 3px color-mix(in oklab, oklch(0.708 0 0) 30%, transparent);
+}
+
+.textarea:disabled {
+  background-color: var(--color-gray-100);
+  cursor: not-allowed;
+  opacity: 0.6;
+}

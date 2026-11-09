@@ -1,0 +1,212 @@
+.box {
+  /* Базовые стили, если нужны */
+  box-sizing: border-box;
+}
+
+.div {
+  display: block;
+}
+
+.divBlock {
+  display: block;
+}
+
+.divInline {
+  display: inline;
+}
+
+.divInlineBlock {
+  display: inline-block;
+}
+
+.overflowVisible {
+  overflow: visible;
+}
+
+.overflowHidden {
+  overflow: hidden;
+}
+
+.overflowAuto {
+  overflow: auto;
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.flex {
+  display: flex;
+  min-width: 0;
+}
+
+.inlineFlex {
+  display: inline-flex;
+}
+
+.flexRow {
+  flex-direction: row;
+}
+
+.flexColumn {
+  flex-direction: column;
+}
+
+.flexWrap {
+  flex-wrap: wrap;
+}
+
+.itemsStart {
+  align-items: flex-start;
+}
+
+.itemsCenter {
+  align-items: center;
+}
+
+.itemsEnd {
+  align-items: flex-end;
+}
+
+.itemsStretch {
+  align-items: stretch;
+}
+
+.justifyStart {
+  justify-content: flex-start;
+}
+
+.justifyCenter {
+  justify-content: center;
+}
+
+.justifyEnd {
+  justify-content: flex-end;
+}
+
+.justifyBetween {
+  justify-content: space-between;
+}
+
+.justifyAround {
+  justify-content: space-around;
+}
+
+.justifyEvenly {
+  justify-content: space-evenly;
+}
+
+.grid {
+  display: grid;
+  min-width: 0;
+}
+
+.cols1 {
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+.cols2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cols3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.cols4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.cols6 {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.cols12 {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+.gridItemsStart {
+  align-items: start;
+}
+
+.gridItemsCenter {
+  align-items: center;
+}
+
+.gridItemsEnd {
+  align-items: end;
+}
+
+.gridItemsStretch {
+  align-items: stretch;
+}
+
+.gridJustifyItemsStart {
+  justify-items: start;
+}
+
+.gridJustifyItemsCenter {
+  justify-items: center;
+}
+
+.gridJustifyItemsEnd {
+  justify-items: end;
+}
+
+.gridJustifyItemsStretch {
+  justify-items: stretch;
+}
+
+.gridFlowRow {
+  grid-auto-flow: row;
+}
+
+.gridFlowColumn {
+  grid-auto-flow: column;
+}
+
+.gridFlowRowDense {
+  grid-auto-flow: row dense;
+}
+
+.gridFlowColumnDense {
+  grid-auto-flow: column dense;
+}
+
+.gap0 {
+  gap: 0;
+}
+
+.gap4 {
+  gap: var(--spacing-1);
+}
+
+.gap8 {
+  gap: var(--spacing-2);
+}
+
+.gap12 {
+  gap: var(--spacing-3);
+}
+
+.gap16 {
+  gap: var(--spacing-4);
+}
+
+.gap20 {
+  gap: var(--spacing-5);
+}
+
+.gap24 {
+  gap: var(--spacing-6);
+}
+
+.gap32 {
+  gap: var(--spacing-8);
+}

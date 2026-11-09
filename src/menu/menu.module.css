@@ -1,0 +1,108 @@
+.menu {
+  width: 220px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.menuItem {
+  width: 100%;
+  position: relative;
+  margin: 0;
+}
+
+.menuContent {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  gap: 12px;
+  text-decoration: none;
+
+  & a {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.menuContent:hover {
+  background-color: color-mix(in srgb, var(--color-red-100) 17%, transparent);
+}
+
+.menuContent.selected {
+  background-color: var(--color-blue-500);
+}
+
+.menuContent.submenuTrigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1em;
+  font-size: var(--font-size-base);
+}
+
+.label {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+  font-size: var(--font-size-sm);
+  margin-left: 8px;
+}
+
+.chevron.open {
+  transform: rotate(180deg);
+}
+
+.submenu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.2s ease;
+}
+
+.submenu.open {
+  max-height: 2000px;
+}
+
+.submenuItem {
+  position: relative;
+}
+
+.submenuContent {
+  display: flex;
+  align-items: center;
+  padding: 8px 16px 8px 48px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.submenuContent:hover {
+  background-color: color-mix(in srgb, var(--color-white) 10%, transparent);
+}
+
+.submenuContent.selected {
+  background-color: color-mix(in srgb, var(--color-blue-500) 60%, transparent);
+  color: var(--color-white);
+}

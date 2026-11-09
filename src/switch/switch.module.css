@@ -1,0 +1,51 @@
+.root {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  cursor: pointer;
+}
+
+.input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.track {
+  width: 2.25rem;
+  height: 1.25rem;
+  border-radius: 999px;
+  background-color: var(--color-gray-300);
+  transition: background-color 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem;
+  box-sizing: border-box;
+}
+
+.thumb {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 999px;
+  background-color: var(--color-white);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--color-black) 20%, transparent);
+  transition: transform 0.2s ease;
+}
+
+.input:checked + .track {
+  background-color: var(--color-orange-600);
+}
+
+.input:checked + .track .thumb {
+  transform: translateX(1rem);
+}
+
+.input:focus-visible + .track {
+  box-shadow: 0 0 0 3px color-mix(in oklab, oklch(0.708 0 0) 30%, transparent);
+}
+
+.input:disabled + .track {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

@@ -1,0 +1,178 @@
+/* Базовые стили кнопки */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-2);
+  white-space: nowrap;
+  border-radius: var(--border-radius);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  transition:
+    opacity 0.15s,
+    background-color 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+  cursor: pointer;
+  outline: none;
+  border: 1px solid transparent;
+  font: inherit;
+  width: max-content;
+  line-height: 100%;
+}
+
+.button:disabled {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--color-gray-400);
+  outline-offset: 2px;
+}
+
+.button [data-slot='icon'] {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+/* Варианты */
+.default {
+  background-color: var(--color-orange-600);
+  color: var(--color-white);
+}
+
+.default:hover:not(:disabled) {
+  background-color: var(--color-orange-700);
+}
+
+.destructive {
+  background-color: var(--color-red-600);
+  color: var(--color-white);
+}
+
+.destructive:hover:not(:disabled) {
+  background-color: var(--color-red-700);
+}
+
+.outline {
+  background-color: var(--color-white);
+  color: var(--color-gray-900);
+  border-color: var(--color-gray-300);
+}
+
+.outline:hover:not(:disabled) {
+  background-color: var(--color-gray-100);
+  border-color: var(--color-gray-400);
+}
+
+.secondary {
+  background-color: var(--color-gray-200);
+  color: var(--color-gray-900);
+}
+
+.secondary:hover:not(:disabled) {
+  background-color: var(--color-gray-300);
+}
+
+.ghost {
+  background-color: transparent;
+  color: inherit;
+}
+
+.ghost:hover:not(:disabled) {
+  background-color: var(--color-gray-100);
+}
+
+.link {
+  background-color: transparent;
+  color: var(--color-orange-600);
+  text-underline-offset: 4px;
+}
+
+.link:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+/* Размеры */
+.sizeXs {
+  height: 1.75rem;
+  padding: 0 var(--spacing-2);
+  line-height: 1;
+}
+
+.sizeSm {
+  height: 2rem;
+  padding: 0 var(--spacing-3);
+  gap: var(--spacing-1);
+}
+
+.sizeDefault {
+  height: 2.25rem;
+  padding: 0 var(--spacing-4);
+}
+
+.sizeLg {
+  height: 2.5rem;
+  padding: 0 var(--spacing-6);
+}
+
+.sizeIcon {
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+}
+
+.sizeIcon.sizeXs {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.sizeIcon.sizeSm {
+  width: 2rem;
+  height: 2rem;
+}
+
+.sizeIcon.sizeLg {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+/* Состояние загрузки */
+.loading {
+  position: relative;
+  color: transparent;
+  pointer-events: none;
+}
+
+.loading::after {
+  content: '';
+  position: absolute;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: buttonSpin 0.6s linear infinite;
+}
+
+.default.loading::after,
+.destructive.loading::after {
+  border-color: color-mix(in srgb, var(--color-white) 30%, transparent);
+  border-right-color: var(--color-white);
+}
+
+.outline.loading::after,
+.secondary.loading::after,
+.ghost.loading::after,
+.link.loading::after {
+  border-color: var(--color-gray-300);
+  border-right-color: var(--color-gray-600);
+}
+
+@keyframes buttonSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -1,0 +1,77 @@
+/* Базовые стили badge */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.125rem 0.5rem;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  border-radius: var(--border-radius);
+  border: 1px solid transparent;
+  white-space: nowrap;
+  flex-shrink: 0;
+  overflow: hidden;
+  transition:
+    color 0.15s,
+    background-color 0.15s,
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+.badge:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in oklab, oklch(0.708 0 0) 50%, transparent);
+}
+
+.badge svg {
+  width: 0.75rem;
+  height: 0.75rem;
+  pointer-events: none;
+}
+
+/* Варианты */
+.default {
+  background-color: var(--color-orange-600);
+  color: var(--color-white);
+  border-color: transparent;
+}
+
+.default:hover {
+  background-color: var(--color-orange-700);
+}
+
+.secondary {
+  background-color: var(--color-gray-200);
+  color: var(--color-gray-900);
+  border-color: transparent;
+}
+
+.secondary:hover {
+  background-color: var(--color-gray-300);
+}
+
+.destructive {
+  background-color: var(--color-red-600);
+  color: var(--color-white);
+  border-color: transparent;
+}
+
+.destructive:hover {
+  background-color: var(--color-red-700);
+}
+
+.destructive:focus-visible {
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2);
+}
+
+.outline {
+  background-color: transparent;
+  color: var(--color-gray-900);
+  border-color: oklch(0.922 0 0);
+}
+
+.outline:hover {
+  background-color: var(--color-gray-100);
+  color: var(--color-gray-900);
+}

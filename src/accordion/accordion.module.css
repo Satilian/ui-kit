@@ -1,0 +1,84 @@
+/* Корень аккордеона */
+
+.item {
+  border-bottom: 1px solid oklch(0.922 0 0);
+}
+
+.item:last-child {
+  border-bottom: 0;
+}
+
+/* Обёртка триггера */
+.header {
+  display: flex;
+}
+
+/* Кнопка триггера */
+.trigger {
+  display: flex;
+  flex: 1;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+  text-align: left;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  border-radius: var(--border-radius);
+  transition:
+    color 0.15s,
+    text-decoration 0.15s,
+    box-shadow 0.15s;
+  outline: none;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+}
+
+.trigger:hover {
+  text-decoration: underline;
+}
+
+.trigger:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in oklab, oklch(0.708 0 0) 50%, transparent);
+}
+
+.trigger:disabled {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.trigger[data-state='open'] svg {
+  transform: rotate(180deg);
+}
+
+.triggerIcon {
+  color: var(--color-gray-500);
+  pointer-events: none;
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  transform: translateY(0.125rem);
+  transition: transform 0.2s;
+}
+
+/* Контент с анимацией раскрытия */
+.content {
+  display: grid;
+  grid-template-rows: 0fr;
+  overflow: hidden;
+  font-size: var(--font-size-sm);
+  transition: grid-template-rows 0.2s ease-out;
+}
+
+.content[data-state='open'] {
+  grid-template-rows: 1fr;
+}
+
+.contentInner {
+  min-height: 0;
+  overflow: hidden;
+  padding-bottom: 1rem;
+}
