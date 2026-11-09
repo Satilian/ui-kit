@@ -67,6 +67,58 @@
     "./layout": {
       "types": "./dist/layout/index.d.ts",
       "default": "./dist/layout/index.js"
+    },
+    "./list": {
+      "types": "./dist/list/index.d.ts",
+      "default": "./dist/list/index.js"
+    },
+    "./descriptions": {
+      "types": "./dist/descriptions/index.d.ts",
+      "default": "./dist/descriptions/index.js"
+    },
+    "./statistic": {
+      "types": "./dist/statistic/index.d.ts",
+      "default": "./dist/statistic/index.js"
+    },
+    "./empty": {
+      "types": "./dist/empty/index.d.ts",
+      "default": "./dist/empty/index.js"
+    },
+    "./result": {
+      "types": "./dist/result/index.d.ts",
+      "default": "./dist/result/index.js"
+    },
+    "./timeline": {
+      "types": "./dist/timeline/index.d.ts",
+      "default": "./dist/timeline/index.js"
+    },
+    "./spinner": {
+      "types": "./dist/spinner/index.d.ts",
+      "default": "./dist/spinner/index.js"
+    },
+    "./progress": {
+      "types": "./dist/progress/index.d.ts",
+      "default": "./dist/progress/index.js"
+    },
+    "./skeleton": {
+      "types": "./dist/skeleton/index.d.ts",
+      "default": "./dist/skeleton/index.js"
+    },
+    "./figure": {
+      "types": "./dist/figure/index.d.ts",
+      "default": "./dist/figure/index.js"
+    },
+    "./image-list": {
+      "types": "./dist/image-list/index.d.ts",
+      "default": "./dist/image-list/index.js"
+    },
+    "./image": {
+      "types": "./dist/image/index.d.ts",
+      "default": "./dist/image/index.js"
+    },
+    "./tag": {
+      "types": "./dist/tag/index.d.ts",
+      "default": "./dist/tag/index.js"
     }
   },
   "types": "./dist/index.d.ts",

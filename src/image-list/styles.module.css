@@ -1,0 +1,13 @@
+.root {
+  display: grid;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.item {
+  min-width: 0;
+}
+.item img {
+  max-width: 100%;
+  height: auto;
+}

@@ -18,17 +18,27 @@ const badgeVariants = cva(s.badge, {
 
 export type BadgeVariant = VariantProps<typeof badgeVariants>['variant'];
 
+export type BadgeProps = React.ComponentProps<'span'> & {
+  variant?: BadgeVariant;
+  asChild?: boolean;
+  count?: number;
+  dot?: boolean;
+  overflowCount?: number;
+  showZero?: boolean;
+};
+
 /** Badge с вариантами: default, secondary, destructive, outline. Поддерживает asChild. */
 export function Badge({
   className,
   variant = 'default',
   asChild = false,
   children,
+  count,
+  dot = false,
+  overflowCount = 99,
+  showZero = false,
   ...props
-}: React.ComponentProps<'span'> & {
-  variant?: BadgeVariant;
-  asChild?: boolean;
-}) {
+}: BadgeProps) {
   const classes = badgeVariants({ variant, className });
 
   const badgeProps = {
@@ -37,7 +47,7 @@ export function Badge({
     ...props,
   };
 
-  if (asChild && isValidElement(children)) {
+  if (!dot && count === undefined && asChild && isValidElement(children)) {
     return cloneElement(
       children as React.ReactElement<{ className?: string }>,
       {
@@ -51,5 +61,26 @@ export function Badge({
     );
   }
 
+  if (dot || count !== undefined) {
+    const visible = dot || (count !== undefined && (count !== 0 || showZero));
+    const content =
+      count !== undefined && count > overflowCount
+        ? overflowCount + '+'
+        : count;
+    return (
+      <span {...props} className={cx(s.wrapper, className)}>
+        {children}
+        {visible && (
+          <span
+            className={badgeVariants({ variant })}
+            data-dot={dot || undefined}
+            aria-label={dot ? 'New notification' : String(count)}
+          >
+            {dot ? null : content}
+          </span>
+        )}
+      </span>
+    );
+  }
   return <span {...badgeProps}>{children}</span>;
 }

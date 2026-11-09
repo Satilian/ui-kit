@@ -1,0 +1,12 @@
+.title {
+  color: var(--color-gray-500);
+  font-size: var(--font-size-sm);
+}
+.value {
+  font-size: var(--font-size-3xl);
+  font-variant-numeric: tabular-nums;
+}
+.root {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

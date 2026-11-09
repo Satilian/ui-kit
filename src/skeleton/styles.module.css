@@ -1,0 +1,31 @@
+.root {
+  display: block;
+  background: var(--color-gray-200);
+  border-radius: var(--border-radius);
+  min-height: 1em;
+}
+.root[data-variant='text'] {
+  height: 1em;
+  margin-block: 0.25em;
+}
+.root[data-variant='rectangular'] {
+  height: 6rem;
+}
+.root[data-variant='circular'] {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+}
+.root[data-animated] {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .root[data-animated] {
+    animation: none;
+  }
+}

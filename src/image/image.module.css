@@ -1,0 +1,40 @@
+.root {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: middle;
+}
+.image {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.trigger {
+  position: absolute;
+  right: 0.25rem;
+  bottom: 0.25rem;
+  border: 1px solid var(--color-gray-300);
+  border-radius: var(--border-radius);
+  background: var(--color-white);
+  color: var(--color-gray-900);
+  width: 2rem;
+  height: 2rem;
+  cursor: pointer;
+}
+.trigger:focus-visible {
+  outline: 2px solid var(--color-blue-600);
+  outline-offset: 2px;
+}
+.toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: var(--spacing-2);
+}
+.preview {
+  display: block;
+  max-width: 100%;
+  max-height: 80dvh;
+  width: auto;
+  height: auto;
+  margin-inline: auto;
+}

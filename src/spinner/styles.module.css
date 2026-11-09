@@ -1,0 +1,31 @@
+.root {
+  display: inline-flex;
+}
+.wheel {
+  box-sizing: border-box;
+  display: block;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 2px solid var(--color-gray-200);
+  border-top-color: var(--color-orange-600);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+.root[data-size='sm'] .wheel {
+  width: 1rem;
+  height: 1rem;
+}
+.root[data-size='lg'] .wheel {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wheel {
+    animation: none;
+  }
+}

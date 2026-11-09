@@ -1,0 +1,23 @@
+.root {
+  text-align: center;
+  padding: var(--spacing-6);
+}
+.root h2 {
+  margin-block: 0 var(--spacing-3);
+}
+.root p {
+  color: var(--color-gray-500);
+}
+.icon {
+  font-size: var(--font-size-3xl);
+  color: var(--color-blue-600);
+}
+.root[data-status='success'] .icon {
+  color: var(--color-green-600);
+}
+.root[data-status='error'] .icon {
+  color: var(--color-red-600);
+}
+.root[data-status='warning'] .icon {
+  color: var(--color-orange-600);
+}
